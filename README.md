@@ -6,27 +6,44 @@
 
 ## ローカルで起動する
 
-Python 3.13、Node.js 22.13以上、npmを使用します。以下はmacOS・Linux向けの手順です。ターミナルを2つ開き、それぞれリポジトリのルートから実行します。
+macOS・Linuxで Python 3.13、Node.js 22.13以上、npmを使用します。**どのディレクトリからでも、各コードブロックをそのまま実行できます。** 括弧内で移動するので、終了後は元のディレクトリに戻ります。
 
-**1. FastAPIを起動する**
+以下ではリポジトリを `~/studying/household_accounts_system` に置いています。別の場所に置いた場合は、各コマンドの `$HOME/studying/household_accounts_system` を実際の保存先に置き換えてください。
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r backend/requirements.txt
-.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8100 --no-proxy-headers
-```
-
-ローカル開発時は `HOUSEHOLD_API_TOKEN` を設定せずに起動します。初回起動時に `backend/data/household.db` が作成されます。
-
-**2. Web画面を起動する**
+### 初回セットアップ
 
 ```bash
-cd web
-npm ci
-npm run dev -- --hostname 127.0.0.1 --port 5173
+(
+  cd "$HOME/studying/household_accounts_system" &&
+  python3 -m venv .venv &&
+  .venv/bin/python -m pip install -r backend/requirements.txt &&
+  npm --prefix web ci
+)
 ```
 
-ブラウザで [家計簿を開く](http://127.0.0.1:5173/)。ローカルでは開発用のアカウントと専用のDBを使用します。APIの入出力は [FastAPIのドキュメント](http://127.0.0.1:8100/docs) で確認できます。
+### 毎回の起動
+
+**ターミナル1でFastAPIを起動します。** ローカル開発時は `HOUSEHOLD_API_TOKEN` を設定せずに起動してください。初回起動時に `backend/data/household.db` が作成されます。
+
+```bash
+(
+  cd "$HOME/studying/household_accounts_system" &&
+  .venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8100 --no-proxy-headers
+)
+```
+
+**ターミナル1を開いたまま、ターミナル2でWeb画面を起動します。**
+
+```bash
+(
+  cd "$HOME/studying/household_accounts_system/web" &&
+  npm run dev -- --hostname 127.0.0.1 --port 5173
+)
+```
+
+ブラウザで [家計簿](http://127.0.0.1:5173/) を開きます。ローカルでは開発用のアカウントと専用のDBを使用します。APIの入出力は [FastAPIのドキュメント](http://127.0.0.1:8100/docs) で確認できます。
+
+停止するには、両方のターミナルでそれぞれ `Ctrl+C` を押します。
 
 ## 画面の使い方
 
@@ -116,11 +133,14 @@ SQLiteの `records` テーブルでは `id` を主キーとし、`owner_id`、`d
 
 ## テスト
 
-ローカル環境のセットアップ後、リポジトリのルートから実行します。APIのテストは一時ディレクトリに専用のSQLiteデータベースを作成します。
+初回セットアップ後、以下のコマンドを実行します。APIのテストは一時ディレクトリに専用のSQLiteデータベースを作成します。
 
 ```bash
-.venv/bin/python -m pip install httpx
-.venv/bin/python -m unittest discover -s tests -v
+(
+  cd "$HOME/studying/household_accounts_system" &&
+  .venv/bin/python -m pip install httpx &&
+  .venv/bin/python -m unittest discover -s tests -v
+)
 ```
 
 FastAPIやテスト用HTTPクライアントがない環境ではAPIテストがスキップされます。
@@ -128,7 +148,9 @@ FastAPIやテスト用HTTPクライアントがない環境ではAPIテストが
 CSV変換・集計処理のテストと型チェックは以下の手順で実行します。
 
 ```bash
-cd web
-npm test
-npx tsc --noEmit
+(
+  cd "$HOME/studying/household_accounts_system/web" &&
+  npm test &&
+  npx tsc --noEmit
+)
 ```

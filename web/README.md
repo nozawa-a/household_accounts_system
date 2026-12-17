@@ -4,23 +4,29 @@
 
 ## ローカル起動
 
-リポジトリ直下で Python の仮想環境を作り、ローカル専用の API を起動します。
+[初回セットアップ](../README.md#初回セットアップ) を済ませたら、どのディレクトリからでも以下のコマンドで起動できます。リポジトリの保存先が異なる場合は `$HOME/studying/household_accounts_system` を置き換えてください。
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r backend/requirements.txt httpx
-.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8100 --no-proxy-headers
+**ターミナル1でFastAPIを起動します。** ローカル開発時は `HOUSEHOLD_API_TOKEN` を設定しないでください。
+
+```bash
+(
+  cd "$HOME/studying/household_accounts_system" &&
+  .venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8100 --no-proxy-headers
+)
 ```
 
-別のターミナルで、リポジトリ直下から次のコマンドを実行します。
+**ターミナル1を開いたまま、ターミナル2でWeb画面を起動します。**
 
-```sh
-cd web
-npm ci
-npm run dev -- --hostname 127.0.0.1 --port 5173
+```bash
+(
+  cd "$HOME/studying/household_accounts_system/web" &&
+  npm run dev -- --hostname 127.0.0.1 --port 5173
+)
 ```
 
 [家計簿](http://127.0.0.1:5173/) と [FastAPIの対話式ドキュメント](http://127.0.0.1:8100/docs) が開けます。開発時は Sites のテスト用ログインとローカル専用DBを使います。認証画面で止まった場合は [開発用ログイン](http://127.0.0.1:5173/signin-with-chatgpt?return_to=/) を開きます。
+
+停止するには、両方のターミナルでそれぞれ `Ctrl+C` を押します。
 
 ## ファイル構成
 
@@ -36,10 +42,13 @@ npm run dev -- --hostname 127.0.0.1 --port 5173
 
 ## 動作確認
 
-```sh
-npm test
-npx tsc --noEmit
-npm run build
+```bash
+(
+  cd "$HOME/studying/household_accounts_system/web" &&
+  npm test &&
+  npx tsc --noEmit &&
+  npm run build
+)
 ```
 
 ## 非公開サイト
