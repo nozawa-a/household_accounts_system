@@ -32,7 +32,7 @@ npm run dev -- --hostname 127.0.0.1 --port 5173
 | `app/ledger/Dialogs.tsx` | 入力、削除確認、CSVの取り込みと書き出し |
 | `app/ledger/api.ts` | ブラウザからの通信 |
 | `app/api/[...path]/route.ts` | Sitesのログイン確認とFastAPIへの中継 |
-| `lib/csv.ts` | CLI形式のCSV読み書き |
+| `lib/csv.ts` | 明細のCSV読み書きと入力検証 |
 
 ## 動作確認
 

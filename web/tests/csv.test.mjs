@@ -12,7 +12,7 @@ const expense = {
   memo: "",
 };
 
-test("exports CLI columns, quoted fields and CRLF without a BOM", () => {
+test("exports the records header, quoted fields and CRLF without a BOM", () => {
   const row = {
     ...expense,
     category: "食費,外食",
